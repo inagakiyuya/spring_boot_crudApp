@@ -3,6 +3,7 @@ package com.example.crudapp.controller;
 import java.util.Locale;
 import java.util.Map;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.example.crudapp.application.service.UserApplicationService;
+import com.example.crudapp.domain.user.model.MUser;
+import com.example.crudapp.domain.user.service.UserService;
 import com.example.crudapp.form.GroupOrder;
 import com.example.crudapp.form.SignupForm;
 
@@ -22,11 +25,17 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping("/user")
 @Slf4j
 public class SignupController {
-    
+
     private final UserApplicationService userApplicationService;
 
-    public SignupController(UserApplicationService userApplicationService) {
+    private final UserService userService;
+
+    private final ModelMapper modelMapper;
+
+    public SignupController(UserApplicationService userApplicationService, UserService userService, ModelMapper modelMapper) {
         this.userApplicationService = userApplicationService;
+        this.userService = userService;
+        this.modelMapper = modelMapper;
     }
 
     // ユーザー登録画面を表示
@@ -51,6 +60,12 @@ public class SignupController {
         }
 
         log.info(form.toString());
+
+        // form を MUserクラスに変換
+        MUser user = modelMapper.map(form, MUser.class);
+
+        // ユーザー登録
+        userService.signup(user);
 
         //ログイン画面にリダイレクト
         return "redirect:/login";
