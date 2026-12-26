@@ -2,6 +2,8 @@ package com.example.crudapp.form;
 
 import java.util.Date;
 
+import com.example.crudapp.domain.user.model.Department;
+
 import lombok.Data;
 
 @Data
@@ -12,4 +14,5 @@ public class UserDetailForm {
     private Date birthday;
     private Integer age;
     private Integer gender;
+    private Department department;
 }
