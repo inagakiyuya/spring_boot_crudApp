@@ -14,7 +14,7 @@ public interface UserMapper {
     public int insertOne(MUser user);
 
     /** ユーザー検索(複数) */
-    public List<MUser> findMany();
+    public List<MUser> findMany(MUser user);
 
     /** ユーザー検索 */
     public MUser findUser(String userId);
