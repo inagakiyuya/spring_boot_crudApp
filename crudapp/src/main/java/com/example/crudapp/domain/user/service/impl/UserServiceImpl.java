@@ -36,4 +36,16 @@ public class UserServiceImpl implements UserService {
     public MUser selectUser(String userId) {
         return mapper.findUser(userId);
     }
+
+    /** ユーザー更新 */
+    @Override
+    public void updateUserInfo(MUser user) {
+        mapper.updateUser(user);
+    }
+
+    /** ユーザー削除 */
+    @Override
+    public void deleteUserInfo(MUser user) {
+        int count = mapper.deleteUser(user);
+    }
 }

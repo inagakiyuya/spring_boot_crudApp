@@ -57,4 +57,24 @@
         where
             user_id = #{userId}
     </select>
+
+    <!-- ユーザー更新 -->
+    <update id="updateUser">
+        update 
+            m_user
+        set
+            password = #{user.password},
+            user_name = #{user.userName}
+        where
+            user_id = #{user.userId}
+    </update>
+
+    <!-- ユーザー削除 -->
+    <delete id="deleteUser">
+        delete from
+            m_user
+        where
+            user_id = #{user.userId}
+    </delete>
+
 </mapper>

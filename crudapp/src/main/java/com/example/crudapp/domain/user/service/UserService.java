@@ -13,4 +13,10 @@ public interface UserService {
 
     /** ユーザー検索 */
     public MUser selectUser(String userId);
+
+    /** ユーザー更新 */
+    public void updateUserInfo(MUser user);
+
+    /** ユーザー削除 */
+    public void deleteUserInfo(MUser user);
 }
