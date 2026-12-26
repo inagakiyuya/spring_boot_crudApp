@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/layout}">
+<html xmlns:th="http://www.thymeleaf.org" 
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+    layout:decorate="~{layout/layout}">
 <head>
     <title>ユーザー一覧</title>
     <!-- CSS -->
@@ -9,6 +11,29 @@
     <div layout:fragment="content">
         <div class="header border-bottom">
             <h1 class="h2">ユーザー一覧画面</h1>
+        </div>
+        <!-- 検索 -->
+        <div class="mb-4">
+            <form id="user-search-form" 
+                method="post" 
+                th:action="@{/user/list}"
+                th:object="${userListForm}"
+                class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+                    <label for="userId" class="form-label">ユーザーID</label>
+                    <input type="text" class="form-control" th:field="*{userId}"/>
+                </div>
+                <div class="col-md-4">
+                    <label for="userName" class="form-label">ユーザー名</label>
+                    <input type="text" class="form-control" th:field="*{userName}"/>
+                </div>
+                <div class="col-md-auto">
+                    <button class="btn btn-primary" type="submit">
+                        検索
+                    </button>
+                </div>
+            </form>
         </div>
         <!-- 一覧表示 -->
         <div>
@@ -29,7 +54,7 @@
                         <td th:text="${item.userName}"></td>
                         <td th:text="${#dates.format(item.birthday, 'YYYY/MM/dd')}"></td>
                         <td th:text="${item.age}"></td>
-                        <td th:test="${item.gender == 1} ? '男性':'女性'"></td>
+                        <td th:text="${item.gender == 1 ? '男性' : '女性'}"></td>
                         <td>
                             <a class="btn btn-primary" th:href="@{'/user/detail/' + ${item.userId}}">
                                 詳細

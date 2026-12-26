@@ -27,8 +27,8 @@ public class UserServiceImpl implements UserService {
 
     /** ユーザー検索(複数) */
     @Override
-    public List<MUser> selectUsers() {
-        return mapper.findMany();
+    public List<MUser> selectUsers(MUser user) {
+        return mapper.findMany(user);
     }
 
     /** ユーザー検索 */

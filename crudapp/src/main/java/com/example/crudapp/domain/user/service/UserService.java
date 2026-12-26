@@ -9,7 +9,7 @@ public interface UserService {
     public void signup(MUser user);
 
     /** ユーザー検索(複数) */
-    public List<MUser> selectUsers();
+    public List<MUser> selectUsers(MUser user);
 
     /** ユーザー検索 */
     public MUser selectUser(String userId);
