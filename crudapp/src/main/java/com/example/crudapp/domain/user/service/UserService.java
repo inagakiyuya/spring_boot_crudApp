@@ -1,0 +1,16 @@
+package com.example.crudapp.domain.user.service;
+
+import java.util.List;
+
+import com.example.crudapp.domain.user.model.MUser;
+
+public interface UserService {
+    /** ユーザー登録 */
+    public void signup(MUser user);
+
+    /** ユーザー検索(複数) */
+    public List<MUser> selectUsers();
+
+    /** ユーザー検索 */
+    public MUser selectUser(String userId);
+}
