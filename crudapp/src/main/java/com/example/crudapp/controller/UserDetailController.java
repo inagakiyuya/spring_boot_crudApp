@@ -34,6 +34,7 @@ public class UserDetailController {
 
         // MUserをformに変換
         form = modelMapper.map(user, UserDetailForm.class);
+        form.setSalaryList(user.getSalaryList());
 
         // Modelに登録
         model.addAttribute("userDetailForm", form);
@@ -43,7 +44,7 @@ public class UserDetailController {
     }
 
     @PostMapping(value = "/detail/{userId:.+}", params = "update")
-    public String excuteUpdateUser(UserDetailForm form, Model model, @PathVariable("userId") String userId) {
+    public String executeUpdateUser(UserDetailForm form, Model model, @PathVariable("userId") String userId) {
 
         // ユーザーを1件取得
         MUser user = userService.selectUser(userId);
@@ -63,7 +64,7 @@ public class UserDetailController {
     }
 
     @PostMapping(value = "/detail/{userId:.+}", params = "delete")
-    public String excuteDeleteUser(UserDetailForm form, Model model, @PathVariable("userId") String userId) {
+    public String executeDeleteUser(UserDetailForm form, Model model, @PathVariable("userId") String userId) {
 
         // ユーザーを1件取得
         MUser user = userService.selectUser(userId);
