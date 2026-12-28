@@ -3,6 +3,7 @@ package com.example.crudapp.domain.user.service.impl;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.crudapp.domain.user.model.MUser;
 import com.example.crudapp.domain.user.service.UserService;
@@ -17,7 +18,7 @@ public class UserServiceImpl implements UserService {
         this.mapper = mapper;
     }
 
-    /** ユーザー登録 */
+    /** ユーザー登録(1件) */
     @Override
     public void signup(MUser user) {
         user.setDepartmentId(1);
@@ -31,19 +32,23 @@ public class UserServiceImpl implements UserService {
         return mapper.findMany(user);
     }
 
-    /** ユーザー検索 */
+    /** ユーザー検索(1件) */
     @Override
     public MUser selectUser(String userId) {
         return mapper.findUser(userId);
     }
 
-    /** ユーザー更新 */
+    /** ユーザー更新(1件) */
+    @Transactional
     @Override
     public void updateUserInfo(MUser user) {
         mapper.updateUser(user);
+
+        // 例外を発生させる
+        // int i = 1/0;
     }
 
-    /** ユーザー削除 */
+    /** ユーザー削除(1件) */
     @Override
     public void deleteUserInfo(MUser user) {
         int count = mapper.deleteUser(user);

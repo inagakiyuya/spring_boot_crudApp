@@ -13,8 +13,11 @@ import com.example.crudapp.domain.user.model.MUser;
 import com.example.crudapp.domain.user.service.UserService;
 import com.example.crudapp.form.UserDetailForm;
 
+import lombok.extern.slf4j.Slf4j;
+
 @Controller
 @RequestMapping("/user")
+@Slf4j
 public class UserDetailController {
 
     private final UserService userService;
@@ -46,18 +49,22 @@ public class UserDetailController {
     @PostMapping(value = "/detail/{userId:.+}", params = "update")
     public String executeUpdateUser(UserDetailForm form, Model model, @PathVariable("userId") String userId) {
 
-        // ユーザーを1件取得
-        MUser user = userService.selectUser(userId);
+        try {
+            // ユーザーを1件取得
+            MUser user = userService.selectUser(userId);
 
-        // 画面で入力された値を既存ユーザーへ反映する
-        modelMapper.map(form, user);
+            // 画面で入力された値を既存ユーザーへ反映する
+            modelMapper.map(form, user);
 
-        // Form の hidden userIdはdevToolで編集可能
-        // Form の hidden userId で上書きされないように引数から取得したuserIdを再度設定しなおす
-        user.setUserId(userId);
+            // Form の hidden userIdはdevToolで編集可能
+            // Form の hidden userId で上書きされないように引数から取得したuserIdを再度設定しなおす
+            user.setUserId(userId);
 
-        // ユーザー情報を更新
-        userService.updateUserInfo(user);
+            // ユーザー情報を更新
+            userService.updateUserInfo(user);
+        } catch (Exception e) {
+            log.error("ユーザー更新でエラー", e);
+        }
 
         // ユーザー一覧画面にリダイレクト
         return "redirect:/user/list";
