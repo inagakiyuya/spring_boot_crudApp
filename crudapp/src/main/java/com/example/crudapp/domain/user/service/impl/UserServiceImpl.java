@@ -2,6 +2,7 @@ package com.example.crudapp.domain.user.service.impl;
 
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,8 +15,11 @@ public class UserServiceImpl implements UserService {
 
     private final UserMapper mapper;
 
-    public UserServiceImpl (UserMapper mapper) {
+    private final PasswordEncoder passwordEncoder;
+
+    public UserServiceImpl (UserMapper mapper, PasswordEncoder passwordEncoder) {
         this.mapper = mapper;
+        this.passwordEncoder = passwordEncoder;
     }
 
     /** ユーザー登録(1件) */
@@ -23,6 +27,11 @@ public class UserServiceImpl implements UserService {
     public void signup(MUser user) {
         user.setDepartmentId(1);
         user.setRole("ROLE_GENERAL");
+
+        // パスワード暗号化
+        String rawPassword = user.getPassword();
+        user.setPassword(rawPassword);
+
         mapper.insertOne(user);
     }
 
