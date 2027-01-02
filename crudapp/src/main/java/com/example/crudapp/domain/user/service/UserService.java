@@ -19,4 +19,7 @@ public interface UserService {
 
     /** ユーザー削除 */
     public void deleteUserInfo(MUser user);
+
+    /** ログインユーザー検索 */
+    public MUser selectLoginUser(String userId);
 }

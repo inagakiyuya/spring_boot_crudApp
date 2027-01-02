@@ -102,7 +102,7 @@
 			<artifactId>webjars-locator-lite</artifactId>
 		</dependency>
 
-		<!-- lombok -->
+		<!-- lombok(java 23以前) -->
 		<dependency>
     		<groupId>org.projectlombok</groupId>
     		<artifactId>lombok</artifactId>
@@ -140,6 +140,20 @@
 
 	<build>
 		<plugins>
+			<!-- lombok(java 23以降) -->
+			<!-- java 23以降は従来のコードに加えて下記も追加で必要-->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>

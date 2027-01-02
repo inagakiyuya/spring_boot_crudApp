@@ -62,4 +62,10 @@ public class UserServiceImpl implements UserService {
     public void deleteUserInfo(MUser user) {
         int count = mapper.deleteUser(user);
     }
+
+    /** ユーザー検索(1件) */
+    @Override
+    public MUser selectLoginUser(String userId) {
+        return mapper.findLoginUser(userId);
+    }
 }

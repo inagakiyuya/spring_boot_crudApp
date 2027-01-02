@@ -24,4 +24,7 @@ public interface UserMapper {
 
     /** ユーザー削除(1件) */
     public int deleteUser(@Param("user") MUser user);
+
+    /** ログインユーザー取得 */
+    public MUser findLoginUser(String userId);
 }
